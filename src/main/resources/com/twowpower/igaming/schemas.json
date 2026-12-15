@@ -1,0 +1,937 @@
+{
+  "CatalogEntry": {
+    "properties": {
+      "provider_id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "name_ru": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "entry_type": {
+        "type": "string",
+        "enum": [
+          "provider_brand_or_software_system",
+          "game_category"
+        ]
+      },
+      "website_slug": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "source_url": {
+        "type": "string"
+      },
+      "profile_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "profile_url_ru": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "logo_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "catalog_card_positions_en": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "catalog_card_positions_ru": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "listing_checked_at": {
+        "type": "string"
+      },
+      "profile_check": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ProfileCheck"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object",
+    "required": [
+      "provider_id",
+      "name",
+      "name_ru",
+      "entry_type",
+      "website_slug",
+      "source_url",
+      "profile_url",
+      "profile_url_ru",
+      "logo_url",
+      "catalog_card_positions_en",
+      "catalog_card_positions_ru",
+      "listing_checked_at",
+      "profile_check"
+    ]
+  },
+  "CatalogResponse": {
+    "properties": {
+      "schema_version": {
+        "type": "string"
+      },
+      "generated_at": {
+        "type": "string"
+      },
+      "publisher": {
+        "$ref": "#/components/schemas/Publisher"
+      },
+      "source_catalogs": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "source_sitemap": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "coverage": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "data_policy": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "total_entries": {
+        "type": "integer"
+      },
+      "entries": {
+        "items": {
+          "$ref": "#/components/schemas/CatalogEntry"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object",
+    "required": [
+      "schema_version",
+      "generated_at",
+      "publisher",
+      "source_catalogs",
+      "source_sitemap",
+      "scope",
+      "coverage",
+      "data_policy",
+      "total_entries",
+      "entries"
+    ]
+  },
+  "ComplianceReport": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "1.0"
+      },
+      "jurisdiction": {
+        "$ref": "#/components/schemas/Jurisdiction"
+      },
+      "regulators": {
+        "$ref": "#/components/schemas/Regulators"
+      },
+      "licensing": {
+        "$ref": "#/components/schemas/Licensing"
+      },
+      "taxation": {
+        "$ref": "#/components/schemas/Taxation"
+      },
+      "restrictions": {
+        "$ref": "#/components/schemas/Restrictions"
+      },
+      "provenance": {
+        "$ref": "#/components/schemas/ReportProvenance"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/components/schemas/RegulatorySource"
+        },
+        "type": "array",
+        "maxItems": 8
+      },
+      "notice": {
+        "type": "string",
+        "const": "Informational reference snapshot. Regulatory information has not been independently verified and may be outdated. This report does not certify legal compliance or constitute legal advice."
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "schema_version",
+      "jurisdiction",
+      "regulators",
+      "licensing",
+      "taxation",
+      "restrictions",
+      "provenance",
+      "sources",
+      "notice"
+    ]
+  },
+  "Currency": {
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "symbol": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "code",
+      "symbol",
+      "name"
+    ]
+  },
+  "ErrorResponse": {
+    "properties": {
+      "detail": {
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "detail"
+    ]
+  },
+  "GameItem": {
+    "properties": {
+      "game_id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "slug": {
+        "type": "string"
+      },
+      "provider": {
+        "$ref": "#/components/schemas/GameProvider"
+      },
+      "category": {
+        "type": "string"
+      },
+      "mechanics": {
+        "type": "string"
+      },
+      "grid_layout": {
+        "type": "string"
+      },
+      "rtp_default_percent": {
+        "type": "number"
+      },
+      "rtp_ranges_available": {
+        "type": "boolean"
+      },
+      "volatility": {
+        "type": "string"
+      },
+      "max_win_multiplier": {
+        "type": "integer"
+      },
+      "min_bet_usd": {
+        "type": "number"
+      },
+      "max_bet_usd": {
+        "type": "number"
+      },
+      "release_date": {
+        "type": "string"
+      },
+      "features": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "themes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "mobile_optimized": {
+        "type": "boolean"
+      }
+    },
+    "type": "object",
+    "required": [
+      "game_id",
+      "title",
+      "slug",
+      "provider",
+      "category",
+      "mechanics",
+      "grid_layout",
+      "rtp_default_percent",
+      "rtp_ranges_available",
+      "volatility",
+      "max_win_multiplier",
+      "min_bet_usd",
+      "max_bet_usd",
+      "release_date",
+      "features",
+      "themes",
+      "mobile_optimized"
+    ]
+  },
+  "GameProvider": {
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "name"
+    ]
+  },
+  "GameSearchResponse": {
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "total_results": {
+        "type": "integer"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/GameItem"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object",
+    "required": [
+      "query",
+      "total_results",
+      "items"
+    ]
+  },
+  "GeoResponse": {
+    "properties": {
+      "country_code": {
+        "type": "string"
+      },
+      "country_name": {
+        "type": "string"
+      },
+      "region": {
+        "type": "string"
+      },
+      "tier": {
+        "type": "string"
+      },
+      "currency": {
+        "$ref": "#/components/schemas/Currency"
+      },
+      "timezones": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "utc_offset_primary": {
+        "type": "string"
+      },
+      "regulation": {
+        "$ref": "#/components/schemas/Regulation"
+      },
+      "payments": {
+        "$ref": "#/components/schemas/Payments"
+      },
+      "localization": {
+        "$ref": "#/components/schemas/Localization"
+      },
+      "marketing_notes": {
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "country_code",
+      "country_name",
+      "region",
+      "tier",
+      "currency",
+      "timezones",
+      "utc_offset_primary",
+      "regulation",
+      "payments",
+      "localization",
+      "marketing_notes"
+    ]
+  },
+  "HTTPValidationError": {
+    "properties": {
+      "detail": {
+        "items": {
+          "$ref": "#/components/schemas/ValidationError"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "Jurisdiction": {
+    "properties": {
+      "country_code": {
+        "type": "string",
+        "maxLength": 2,
+        "minLength": 2,
+        "pattern": "^[A-Z]{2}$"
+      },
+      "country_name": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "region": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "country_code",
+      "country_name",
+      "region"
+    ]
+  },
+  "Licensing": {
+    "properties": {
+      "recorded_status": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "local_license_available": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "recorded_status",
+      "local_license_available"
+    ]
+  },
+  "Localization": {
+    "properties": {
+      "primary_language": {
+        "type": "string"
+      },
+      "popular_verticals": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object",
+    "required": [
+      "primary_language",
+      "popular_verticals"
+    ]
+  },
+  "Payments": {
+    "properties": {
+      "top_methods": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "crypto_allowed": {
+        "type": "boolean"
+      },
+      "credit_cards_allowed": {
+        "type": "boolean"
+      }
+    },
+    "type": "object",
+    "required": [
+      "top_methods",
+      "crypto_allowed",
+      "credit_cards_allowed"
+    ]
+  },
+  "ProfileCheck": {
+    "properties": {
+      "http_status": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "final_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "checked_at": {
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "http_status",
+      "final_url",
+      "checked_at"
+    ]
+  },
+  "ProviderItem": {
+    "properties": {
+      "provider_id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "name_ru": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "entry_type": {
+        "type": "string",
+        "const": "provider_brand_or_software_system"
+      },
+      "website_slug": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "source_url": {
+        "type": "string"
+      },
+      "profile_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "profile_url_ru": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "logo_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "catalog_card_positions_en": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "catalog_card_positions_ru": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "listing_checked_at": {
+        "type": "string"
+      },
+      "profile_check": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ProfileCheck"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object",
+    "required": [
+      "provider_id",
+      "name",
+      "name_ru",
+      "entry_type",
+      "website_slug",
+      "source_url",
+      "profile_url",
+      "profile_url_ru",
+      "logo_url",
+      "catalog_card_positions_en",
+      "catalog_card_positions_ru",
+      "listing_checked_at",
+      "profile_check"
+    ]
+  },
+  "ProviderListResponse": {
+    "properties": {
+      "total_providers": {
+        "type": "integer"
+      },
+      "providers": {
+        "items": {
+          "$ref": "#/components/schemas/ProviderItem"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object",
+    "required": [
+      "total_providers",
+      "providers"
+    ]
+  },
+  "Publisher": {
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "website": {
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "name",
+      "website"
+    ]
+  },
+  "Regulation": {
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "local_license_available": {
+        "type": "boolean"
+      },
+      "regulator_name": {
+        "type": "string"
+      },
+      "legal_gambling_age": {
+        "type": "integer"
+      },
+      "tax_ggr_percent": {
+        "type": "number"
+      }
+    },
+    "type": "object",
+    "required": [
+      "status",
+      "local_license_available",
+      "regulator_name",
+      "legal_gambling_age",
+      "tax_ggr_percent"
+    ]
+  },
+  "Regulators": {
+    "properties": {
+      "recorded_name": {
+        "type": "string",
+        "maxLength": 256,
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "recorded_name"
+    ]
+  },
+  "RegulatorySource": {
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "maxLength": 512,
+        "pattern": "^https://[^\\s/?#]+[^\\s]*$"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "title",
+      "url"
+    ]
+  },
+  "ReportProvenance": {
+    "properties": {
+      "kind": {
+        "type": "string",
+        "const": "reference_snapshot"
+      },
+      "profile_url": {
+        "type": "string",
+        "maxLength": 512,
+        "pattern": "^https://[^\\s/?#]+[^\\s]*$"
+      },
+      "data_as_of": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "kind",
+      "profile_url",
+      "data_as_of"
+    ]
+  },
+  "Restrictions": {
+    "properties": {
+      "legal_gambling_age": {
+        "type": "integer",
+        "minimum": 0.0
+      },
+      "crypto_allowed": {
+        "type": "boolean"
+      },
+      "credit_cards_allowed": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "legal_gambling_age",
+      "crypto_allowed",
+      "credit_cards_allowed"
+    ]
+  },
+  "Taxation": {
+    "properties": {
+      "reported_tax_ggr_percent": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0.0
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "basis": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "reported_tax_ggr_percent",
+      "basis"
+    ]
+  },
+  "ValidationError": {
+    "properties": {
+      "loc": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "type": "array"
+      },
+      "msg": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "input": {},
+      "ctx": {
+        "type": "object"
+      }
+    },
+    "type": "object",
+    "required": [
+      "loc",
+      "msg",
+      "type"
+    ]
+  },
+  "WageringCalculationResponse": {
+    "properties": {
+      "wagering_type": {
+        "type": "string",
+        "enum": [
+          "bonus_only",
+          "deposit_plus_bonus"
+        ]
+      },
+      "total_turnover_required": {
+        "type": "number"
+      },
+      "house_edge_percent": {
+        "type": "number"
+      },
+      "expected_theoretical_ggr": {
+        "type": "number"
+      },
+      "player_expected_value_ev": {
+        "type": "number"
+      },
+      "is_profitable_for_operator": {
+        "type": "boolean"
+      }
+    },
+    "type": "object",
+    "required": [
+      "wagering_type",
+      "total_turnover_required",
+      "house_edge_percent",
+      "expected_theoretical_ggr",
+      "player_expected_value_ev",
+      "is_profitable_for_operator"
+    ]
+  },
+  "WageringRequest": {
+    "properties": {
+      "deposit_amount": {
+        "type": "number"
+      },
+      "bonus_amount": {
+        "type": "number"
+      },
+      "wagering_multiplier": {
+        "type": "number"
+      },
+      "slot_rtp_percent": {
+        "type": "number"
+      },
+      "wagering_type": {
+        "type": "string",
+        "enum": [
+          "bonus_only",
+          "deposit_plus_bonus"
+        ],
+        "default": "bonus_only"
+      }
+    },
+    "type": "object",
+    "required": [
+      "deposit_amount",
+      "bonus_amount",
+      "wagering_multiplier",
+      "slot_rtp_percent"
+    ]
+  }
+}

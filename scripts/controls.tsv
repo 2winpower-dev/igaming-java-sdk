@@ -1,0 +1,24 @@
+Contract	require(value.size() <= rule.path("maxItems").asInt(Integer.MAX_VALUE));	require(true);	ModelTest	sourcesBoundary
+Contract	object.set("extensions", extras);	object.set("extensions", JSON.createObjectNode());	ModelTest	allOpenRecords
+Contract	if (copy.keySet()	if (false && copy.keySet()	ModelTest	immutable
+GameSearchResponse	items = List.copyOf(items);	items = items;	ModelTest	immutable
+JsonValue	value = Map.copyOf(value);	value = value;	ModelTest	immutable
+JsonValue	value = List.copyOf(value);	value = value;	ModelTest	immutable
+Contract	new Location.Index(p.getDecimalValue().longValueExact())	new Location.Field(p.getText())	ModelTest	integerUnion
+Contract	.maxTokenCount(100000)	.maxTokenCount(200000)	ContractTest	parserLimits
+IgamingClient	encodings.isEmpty() ||	true ||	ClientTest	unsupportedCoding
+IgamingClient	lengths.isEmpty() ||	true ||	ClientTest	oversizedBeforeBody
+IgamingClient	"identity".equalsIgnoreCase(encodings.get(0))	"identity".equals(encodings.get(0))	ClientTest	identityAndLength
+IgamingClient	Thread.currentThread().interrupt();	Thread.interrupted();	ClientTest	interrupt
+IgamingClient	future.get(timeout.toNanos() - (System.nanoTime() - start), TimeUnit.NANOSECONDS)	future.get(4,TimeUnit.SECONDS)	ClientTest	deadline
+IgamingClient	.header("Accept-Encoding", "identity")	.header("Accept-Encoding", "gzip")	FramingTest	framing
+Contract	.maxNestingDepth(100)	.maxNestingDepth(200)	ContractTest	parserLimits
+Contract	token.length() <= 1000	true	NumericTest	literalLength
+Contract	.maxStringLength(2097152)	.maxStringLength(3000000)	ContractTest	parserLimits
+IgamingClient	encodings.isEmpty() ||	true ||	ClientTest	compressed
+WageringRequest	Objects.requireNonNull(deposit_amount, "deposit_amount");	deposit_amount = deposit_amount;	ModelTest	immutable
+Contract	if ("number".equals(type))	if (true)	NumericTest	exactExtensions
+Contract	exponent >= -2000 && exponent <= 2000	true	NumericTest	explicitExponent
+JsonValue	number.precision() > 1000	false	NumericTest	precision
+JsonValue	Math.abs((long) number.scale()) > 2000	false	NumericTest	scale
+JsonValue	number.precision() - 1 - number.scale() > 2000	false	NumericTest	adjustedExponent

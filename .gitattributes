@@ -1,0 +1,4 @@
+openapi.yaml -text
+*.java text eol=lf
+*.json text eol=lf
+*.kt text eol=lf
