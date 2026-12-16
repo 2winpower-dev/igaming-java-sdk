@@ -1,0 +1,119 @@
+name: Publish to Maven Central
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maven-central-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: maven-central
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+
+      - name: Validate release version and tag
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release version"
+            exit 1
+          fi
+
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("pom.xml").getroot()
+          ns = {"m": "http://maven.apache.org/POM/4.0.0"}
+
+          expected = {
+              "groupId": "com.2wpower",
+              "artifactId": "igaming-market-sdk",
+              "version": os.environ["RELEASE_VERSION"],
+          }
+
+          for field, value in expected.items():
+              if root.findtext(f"m:{field}", namespaces=ns) != value:
+                  raise SystemExit(f"Invalid POM {field}")
+
+          print("POM coordinates verified")
+          PY
+
+          TAG="v${RELEASE_VERSION}"
+          TAG_COMMIT="$(git rev-parse "refs/tags/${TAG}^{commit}")"
+
+          if [[ "$TAG_COMMIT" != "$GITHUB_SHA" ]]; then
+            echo "Release tag does not match workflow commit"
+            exit 1
+          fi
+
+          echo "Release tag verified: $TAG"
+
+      - name: Verify build without secrets
+        run: |
+          mvn -B -ntp -Dkotlin.compiler.daemon=false clean verify
+
+      - name: Import GPG signing key
+        shell: bash
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+
+          gpg --batch --list-secret-keys \
+            3FD3045A5E130452F95211C2E35A5D2F4332DB21
+
+      - name: Sign and upload release
+        env:
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          mvn -B -ntp -Prelease \
+            -Dkotlin.compiler.daemon=false \
+            clean deploy
+
+      - name: Clean up GPG signing key
+        if: always()
+        shell: bash
+        run: |
+          gpg --batch --yes --delete-secret-keys \
+            3FD3045A5E130452F95211C2E35A5D2F4332DB21
