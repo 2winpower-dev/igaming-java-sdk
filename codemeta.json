@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "igaming-market-sdk: Java SDK for the 2WinPower iGaming Market and Game Directory API",
+  "description": "Typed Java SDK for the public 2WinPower iGaming Market and Game Directory API, compatible with Java 17 and later and usable from Kotlin applications. Provides programmatic access to jurisdiction profiles, provider records, game catalogs, game search, theoretical wagering calculations, and country-level compliance reports. Calculations are performed by the remote API. Regulatory information and calculation results are informational and require independent verification.",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-16",
+  "dateCreated": "2026-12-15",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/2winpower-dev/igaming-java-sdk",
+  "url": "https://2wpower.com",
+  "identifier": "https://central.sonatype.com/artifact/com.2wpower/igaming-market-sdk",
+  "programmingLanguage": "Java",
+  "runtimePlatform": "Java >= 17",
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "2WinPower Engineering Team",
+      "email": "dev@2wpower.com",
+      "url": "https://2wpower.com"
+    }
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "iGaming Market SDK contributors"
+  },
+  "copyrightYear": 2026,
+  "keywords": [
+    "igaming",
+    "regtech",
+    "compliance",
+    "payments",
+    "open-data",
+    "java-sdk",
+    "rest-api",
+    "wagering",
+    "expected-value",
+    "regulatory-data"
+  ],
+  "issueTracker": "https://github.com/2winpower-dev/igaming-java-sdk/issues"
+}
